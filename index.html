@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JEE PYQ Tracker V1.24</title>
+<title>JEE PYQ Tracker V1.25</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--fg:#1d1d1b;--card:#fff;--line:#d9d6cc;--acc:#2f5bd8;--ok:#1f9d55;--mut:#6b6a63;--bad:#d64545;--warn:#e89a1c;--Physics:#2f6fe0;--Chemistry:#16a085;--Maths:#8e44ad}
@@ -83,7 +83,7 @@ details.chd{border:1px solid var(--line);border-radius:8px;padding:6px 10px;marg
 .dtabs{position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:6px 0 10px;background:var(--bg);scrollbar-width:none}.dtabs::-webkit-scrollbar{display:none}.dtabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:8px 14px;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap}.dtabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #ver{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:.75rem;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:4px 10px;border-radius:99px;z-index:5}
 .rqrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}.rqrow.on .nm{text-decoration:line-through;opacity:.6}.rqrow input.rqn{flex:1;min-width:120px;padding:4px 6px;font-size:.8rem}.rqa{white-space:nowrap;font-size:.8rem}.rqa button{padding:2px 9px;margin-left:3px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}.rqa button.on1{background:var(--ok);color:#fff;border-color:var(--ok)}.rqa button.on2{background:var(--bad);color:#fff;border-color:var(--bad)}.rqa button.on3{background:var(--warn);color:#000;border-color:var(--warn)}.mk{width:100%;display:flex;flex-wrap:wrap;gap:4px;margin:1px 0 4px}.mk button{font-size:.68rem;padding:2px 8px;border-radius:99px;border:1px solid var(--mc);background:transparent;color:var(--fg);cursor:pointer;line-height:1.5}.mk button.on{background:var(--mc);color:#fff}.mt{display:inline-block;font-size:.68rem;padding:1px 7px;margin:1px 2px 1px 0;border-radius:99px;color:#fff;background:var(--mc)}.rfil{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--card)}.rqc{flex:1;min-width:170px;max-width:100%;padding:4px 6px;font-size:.8rem}.lg2{font-size:.72rem;margin:2px 0}.tgi{width:64px}.fl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-</style></head><body><main id="app"></main><div id="ver">V1.24</div><div id="st">loading…</div><input type="file" id="fi" accept=".json" hidden>
+</style></head><body><main id="app"></main><div id="ver">V1.25</div><div id="st">loading…</div><input type="file" id="fi" accept=".json" hidden>
 <script>
 const D={
 mains:{name:"JEE Mains",sub:"NTA syllabus",
@@ -146,7 +146,7 @@ function render(){
 
 function homeAll(){
  const A=agg(allKeys()),n=lvl(A),B=badges();
- app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.24</p>${dtabBar()}${dash()}`+
+ app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.25</p>${dtabBar()}${dash()}`+
  ["mains","adv"].map(e=>{const a=agg(keys(e)),d=keys(e).filter(k=>done[k]).length;
   return`<button class="big${grpU(keys(e))?" upd":""}" data-act="exam" data-e="${e}">${D[e].name}${grpU(keys(e))?ut(grpQ(keys(e))+" Qs"):""}<small>${D[e].sub} · ${d} / ${keys(e).length} chapters done · ${a.att} Qs attempted · ${pc(a.acc)} accuracy</small>${bar(keys(e).length?d/keys(e).length*100:0)}</button>`}).join("")+
  `<h3>🎯 Overall target level</h3><p class="sub" style="margin:0">💎 any one target · 🏆 any two targets · 👑 all three targets · Speed (Q/hour) uses the latest 7 days</p>${lvBlock()}
@@ -207,7 +207,7 @@ app.addEventListener("change",ev=>{const I=ev.target.id;
  if(I==="rvx"||I==="rvs"){document.getElementById("rvh").innerHTML=chOpts(document.getElementById("rvx").value,document.getElementById("rvs").value);return}
  if(I==="rvm"){view.rvm=ev.target.value;return}
  if(I==="gdx"||I==="gds"){document.getElementById("gdh").innerHTML=gOpts(document.getElementById("gdx").value,document.getElementById("gds").value);return}
- if(I==="mbt"){view.mbt=ev.target.value;render();return}if(I==="gtt")return;if(ev.target.classList&&ev.target.classList.contains("gc")){view.gsel=gsel();return}
+ if(I==="mbc"){view.mbc=ev.target.value;render();return}if(I==="mbt"){view.mbt=ev.target.value;render();return}if(I==="gtt")return;if(ev.target.classList&&ev.target.classList.contains("gc")){view.gsel=gsel();return}
  if(I==="gdm"){view.gdm=ev.target.value;return}
  if(I==="gdd"){if(ev.target.value){view.gd=ev.target.value;render()}return}
  if(ev.target.classList&&ev.target.classList.contains("gwq")){data._gw=data._gw||{};const G=data._gw[ev.target.dataset.w]=data._gw[ev.target.dataset.w]||{};G.q=Math.max(0,parseInt(ev.target.value)||0);save();render();return}
@@ -511,7 +511,7 @@ function reportDash(){const t=ld(),A=acts(),mk=d=>{const R=A.filter(a=>a.d===d),
  <div style="margin-top:10px"><button class="big" data-act="rtoday2">📋 Open today's full report<small>Session tables, subject split, print / PDF</small></button><button class="big" data-act="pg" data-p="report">📋 Open Daily Report page<small>Pick any date</small></button></div>`}
 function dashBody(){return dashTab==="mains"||dashTab==="adv"?examDash(dashTab):dashTab==="mock"||dashTab==="pw"?testDash(dashTab):dashTab==="plan"?planDash():dashTab==="report"?reportDash():dashTab==="doubt"?doubtDash():dashTab==="rq"?reviewPage(1):dashTab==="mist"?mistDash():null}
 function home(){const B=dashBody();if(B===null)return homeAll();
- app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.24</p>${dtabBar()}${B}
+ app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.25</p>${dtabBar()}${B}
  <div class="tools"><button class="btn" data-act="xls">⬇ Download Excel</button><button class="btn alt" data-act="exj">⬇ Export JSON backup</button><button class="btn alt ed" data-act="imj">⬆ Import JSON backup</button></div>`}
 /* ===== v1.21: wrong/unattempted checklist, subject improvement + targets, test analysis & reattempt ===== */
 const RQ=()=>data._rq||(data._rq={});
@@ -597,7 +597,7 @@ function repFilter(){const L=repSel(),sb=view.rps||"all";
  <div class="fl">${REPK.map(([k,l])=>`<button class="btn${L.includes(k)?"":" alt"}" style="padding:4px 10px;font-size:.8rem" data-act="rsel" data-s="${k}">${L.includes(k)?"✓ ":""}${l}</button>`).join("")}<button class="btn alt" style="padding:4px 10px;font-size:.8rem" data-act="rsel" data-s="all">Select all</button><button class="btn alt" style="padding:4px 10px;font-size:.8rem" data-act="rsel" data-s="none">Clear</button></div>
  <div class="fl"><small style="align-self:center">Subject:</small>${["all",...SUBJ].map(v=>`<button class="btn${sb===v?"":" alt"}" style="padding:4px 10px;font-size:.8rem" data-act="vset" data-f="rps" data-v="${v}">${v==="all"?"All subjects":v}</button>`).join("")}</div></div>`}
 const mtags=st=>(st.m||[]).map(i=>`<span class="mt" style="--mc:${MK[i][2]}">${MK[i][1]} ${MK[i][0]}</span>`).join("");
-function mistDash(){const sb=view.mbs||"all",mm=view.mbm||"all",tt=view.mbt||"all",I=rqItems().filter(o=>(sb==="all"||o.s===sb)&&(tt==="all"||tid(o.x)===tt)),
+function mistDash(){const sb=view.mbs||"all",mm=view.mbm||"all",tt=view.mbt||"all",B=rqItems().filter(o=>(sb==="all"||o.s===sb)&&(tt==="all"||tid(o.x)===tt)),CH=[...new Set(B.filter(o=>o.st.ch).map(o=>o.st.ch))].sort((a,b)=>{const x=chSplit(a),y=chSplit(b);return x[0]-y[0]||(x[1]<y[1]?-1:1)}),mc=view.mbc==="none"||CH.includes(view.mbc)?view.mbc:"all",I=B.filter(o=>mc==="all"||(mc==="none"?!o.st.ch:o.st.ch===mc)),
  has=o=>(o.st.m||[]).length,f=o=>mm==="all"?has(o):mm==="none"?!has(o):(o.st.m||[]).includes(+mm),L=I.filter(f).sort((a,b)=>a.x.d<b.x.d?1:a.x.d>b.x.d?-1:0),
  cnt=MK.map((m,i)=>({l:MKS[i],v:I.filter(o=>(o.st.m||[]).includes(i)).length,c:m[2]})),
  ch=(fl,v,l,cur)=>`<button class="btn${cur===v?"":" alt"}" style="padding:4px 10px;font-size:.8rem" data-act="vset" data-f="${fl}" data-v="${v}">${l}</button>`;
@@ -607,7 +607,8 @@ function mistDash(){const sb=view.mbs||"all",mm=view.mbm||"all",tt=view.mbt||"al
  <div class="rfil"><b>Filters</b>
  <div class="fl"><small style="align-self:center">Subject:</small>${["all",...SUBJ].map(v=>ch("mbs",v,v==="all"?"All":v,sb)).join("")}</div>
  <div class="fl"><small style="align-self:center">Mistake:</small>${ch("mbm","all","All tagged",mm)}${MK.map((m,i)=>ch("mbm",""+i,m[1]+" "+m[0],mm)).join("")}${ch("mbm","none","Not tagged",mm)}</div>
- <div class="fl"><small style="align-self:center">Mock / PW test:</small><select id="mbt" style="max-width:100%;width:auto"><option value="all">All tests</option>${tlS().reverse().map(x=>`<option value="${tid(x)}"${tid(x)===tt?" selected":""}>${sd(x.d)} · ${esc(x.n)} (${srcOf(x)==="pw"?"PW":"Mock"} ${x.k==="mains"?"Mains":"Adv P"+x.p})</option>`).join("")}</select></div></div>
+ <div class="fl"><small style="align-self:center">Mock / PW test:</small><select id="mbt" style="max-width:100%;width:auto"><option value="all">All tests</option>${tlS().reverse().map(x=>`<option value="${tid(x)}"${tid(x)===tt?" selected":""}>${sd(x.d)} · ${esc(x.n)} (${srcOf(x)==="pw"?"PW":"Mock"} ${x.k==="mains"?"Mains":"Adv P"+x.p})</option>`).join("")}</select></div>
+ <div class="fl"><small style="align-self:center">Chapter:</small><select id="mbc" style="max-width:100%;width:auto"><option value="all">All chapters</option><option value="none"${mc==="none"?" selected":""}>No chapter selected (${B.filter(o=>!o.st.ch).length})</option>${CH.map(c=>`<option value="${esc(c)}"${c===mc?" selected":""}>${esc(chLbl({ch:c}))} (${B.filter(o=>o.st.ch===c).length})</option>`).join("")}</select></div></div>
  ${L.length?`<p class="sub" style="margin:0 0 4px;font-size:.8rem">${L.length} question${L.length>1?"s":""}${L.length>300?" (showing 300)":""}. Add or change reasons in the 🧾 Wrong &amp; Unattempted tab.</p><table><tr><th>Subject</th><th>Question / chapter / note</th><th>Mistakes</th></tr>${L.slice(0,300).map(o=>`<tr><td><b style="color:var(--${o.s})">${o.s}</b></td><td>${o.t==="W"?"✘ Wrong":"– Unattempted"} #${o.i}${o.st.n?` · <b>${esc(o.st.n)}</b>`:""}${o.st.ch?`<br>📘 <b>${esc(chLbl(o.st))}</b>`:""}<br><small>${sd(o.x.d)} ${esc(o.x.n)} (${srcOf(o.x)==="pw"?"PW":"Mock"})</small></td><td>${has(o)?mtags(o.st):"<small>not tagged</small>"}</td></tr>`).join("")}</table>`
  :`<p class="sub">${rqItems().length?(mm==="all"?"No questions with a mistake reason match these filters yet. Open the 🧾 Wrong & Unattempted tab and tap the reasons under each question.":"Nothing matches these filters."):"No wrong / unattempted questions yet — add tests first."}</p>`}`}
 function mistReport(d,sb){const I=rqItems().filter(o=>(!sb||sb==="all"||o.s===sb)&&(o.st.m||[]).length),D1=I.filter(o=>o.st.md===d);
