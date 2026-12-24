@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JEE PYQ Tracker V1.26</title>
+<title>JEE PYQ Tracker V1.27</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--fg:#1d1d1b;--card:#fff;--line:#d9d6cc;--acc:#2f5bd8;--ok:#1f9d55;--mut:#6b6a63;--bad:#d64545;--warn:#e89a1c;--Physics:#2f6fe0;--Chemistry:#16a085;--Maths:#8e44ad}
@@ -83,7 +83,7 @@ details.chd{border:1px solid var(--line);border-radius:8px;padding:6px 10px;marg
 .dtabs{position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:6px 0 10px;background:var(--bg);scrollbar-width:none}.dtabs::-webkit-scrollbar{display:none}.dtabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:8px 14px;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap}.dtabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #ver{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:.75rem;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:4px 10px;border-radius:99px;z-index:5}
 .rqrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}.rqrow.on .nm{text-decoration:line-through;opacity:.6}.rqrow input.rqn{flex:1;min-width:120px;padding:4px 6px;font-size:.8rem}.rqa{white-space:nowrap;font-size:.8rem}.rqa button{padding:2px 9px;margin-left:3px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}.rqa button.on1{background:var(--ok);color:#fff;border-color:var(--ok)}.rqa button.on2{background:var(--bad);color:#fff;border-color:var(--bad)}.rqa button.on3{background:var(--warn);color:#000;border-color:var(--warn)}.mk{width:100%;display:flex;flex-wrap:wrap;gap:4px;margin:1px 0 4px}.mk button{font-size:.68rem;padding:2px 8px;border-radius:99px;border:1px solid var(--mc);background:transparent;color:var(--fg);cursor:pointer;line-height:1.5}.mk button.on{background:var(--mc);color:#fff}.mt{display:inline-block;font-size:.68rem;padding:1px 7px;margin:1px 2px 1px 0;border-radius:99px;color:#fff;background:var(--mc)}.rfil{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--card)}.rqc{flex:1;min-width:170px;max-width:100%;padding:4px 6px;font-size:.8rem}.tl{color:var(--acc);font-weight:600;text-decoration:underline;cursor:pointer}.ladder small{display:block;font-weight:600;font-size:.62rem}.lg2{font-size:.72rem;margin:2px 0}.tgi{width:64px}.fl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-</style></head><body><main id="app"></main><div id="ver">V1.26</div><div id="st">loading…</div><input type="file" id="fi" accept=".json" hidden>
+</style></head><body><main id="app"></main><div id="ver">V1.27</div><div id="st">loading…</div><input type="file" id="fi" accept=".json" hidden>
 <script>
 const D={
 mains:{name:"JEE Mains",sub:"NTA syllabus",
@@ -146,7 +146,7 @@ function render(){
 
 function homeAll(){
  const A=agg(allKeys()),n=lvl(A),B=badges();
- app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.26</p>${dtabBar()}${dash()}`+
+ app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.27</p>${dtabBar()}${dash()}`+
  ["mains","adv"].map(e=>{const a=agg(keys(e)),d=keys(e).filter(k=>done[k]).length;
   return`<button class="big${grpU(keys(e))?" upd":""}" data-act="exam" data-e="${e}">${D[e].name}${grpU(keys(e))?ut(grpQ(keys(e))+" Qs"):""}<small>${D[e].sub} · ${d} / ${keys(e).length} chapters done · ${a.att} Qs attempted · ${pc(a.acc)} accuracy</small>${bar(keys(e).length?d/keys(e).length*100:0)}</button>`}).join("")+
  `<h3>🎯 Overall target level</h3><p class="sub" style="margin:0">💎 any one target · 🏆 any two targets · 👑 all three targets · Speed (Q/hour) uses the latest 7 days</p>${lvBlock()}
@@ -301,7 +301,7 @@ function charts(ex){const A=acts().filter(a=>!ex||a.x===ex),t=ld(),days=[...Arra
 function dash(){const dn=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
  return`<div class="hero"><b>${QUOTES[dn%QUOTES.length]}</b></div>`+targets()+analyses()+`<div style="margin-top:10px"><button class="big" data-act="pg" data-p="plan">📅 Goal Planner<small>Plan day-wise question goals, week-wise targets and test-wise chapters, with tick boxes</small></button><button class="big${tN("mock")?" upd":""}" data-act="pg" data-p="tests">📝 Mock Tests${tUt("mock")}<small>JEE Mains (300 marks) · JEE Advanced (2 papers × 180) — log scores, see levels</small></button><button class="big${tN("pw")?" upd":""}" data-act="pg" data-p="pw">🎓 PW Tests${tUt("pw")}<small>Physics Wallah tests — scores, levels &amp; subject analysis, same as Mock Tests</small></button><button class="big${pN()?" upd":""}" data-act="pg" data-p="prac">🏋️ Practice Questions${pN()?ut(pN()+" Qs"):""}<small>Practice with daily &amp; weekly targets, extra focus on your weak subject</small></button><button class="big" data-act="pg" data-p="report">📋 Daily Report<small>See everything done on any previous date, in one view</small></button></div>`}
 function testsPage(src){const PW=src==="pw",all=tl().map((x,i)=>({...x,i})).filter(x=>srcOf(x)===src).sort((a,b)=>a.d<b.d?1:-1),lv=(T,v)=>T.filter(t=>v>=t).length;
- const lad=(T,k,nm)=>{const b=bestT(k,src),n=lv(T,b);return`<div class="ladder">${T.map((v,i)=>`<div class="L${i+1} ${b>=v?"on":""}"><b>${v}+</b>Level ${i+1}<small>${lvCnt(k,src,v)}× achieved</small></div>`).join("")}</div><p>${nm} best: <b>${b}</b> — ${n?`Level ${n} achieved! ${n===T.length?"🏆 Top level!":"Next target: "+T[n]+"+"}`:`first target is ${T[0]}+ marks`}</p>`};
+ const lad=(T,k,nm)=>{const b=bestT(k,src),n=lv(T,b);return`<div class="ladder">${T.map((v,i)=>`<div class="L${i+1} ${b>=v?"on":""}"><b>${v}+</b>Level ${i+1}<small>${lvCnt(k,src,v)}× <span style="font-weight:400">(${lvRng(k,v)})</span></small></div>`).join("")}</div><p>${nm} best: <b>${b}</b> — ${n?`Level ${n} achieved! ${n===T.length?"🏆 Top level!":"Next target: "+T[n]+"+"}`:`first target is ${T[0]}+ marks`}</p>`};
  const g={};tl().filter(x=>x.k==="adv"&&srcOf(x)===src).forEach(x=>(g[x.n]=g[x.n]||{})[x.p]=tot(x));
  const comb=Object.entries(g).filter(([n,o])=>o[1]!=null&&o[2]!=null).map(([n,o])=>`${esc(n)}: <b>${o[1]+o[2]} / 360</b> (P1 ${o[1]} + P2 ${o[2]})`),rM=sstat(src,"mains"),rA=sstat(src,"adv");
  return`<button class="back" data-act="back">← Back</button><h2>${PW?"🎓 PW Tests":"📝 Mock Tests"}</h2>${analyses(src)}${improve(src)}${rqBox(src)}
@@ -477,7 +477,7 @@ function testOv(src){const PW=src==="pw",nm=PW?"PW Tests":"Mock Tests",T=tlS(src
  avg=(a,f)=>a.length?a.reduce((n,x)=>n+f(x),0)/a.length:0,
  accOf=a=>{let c=0,w=0;a.forEach(x=>SUBJ.forEach(s=>{c+=+(x.c||{})[s]||0;w+=+(x.w||{})[s]||0}));return c+w?c/(c+w)*100:null},
  lv=(Tt,v)=>Tt.filter(q=>v>=q).length,rM=sstat(src,"mains"),rA=sstat(src,"adv"),
- lad=(Tt,k,n)=>{const b=bestT(k,src),l=lv(Tt,b);return`<div class="ladder">${Tt.map((v,i)=>`<div class="L${i+1} ${b>=v?"on":""}"><b>${v}+</b>Level ${i+1}<small>${lvCnt(k,src,v)}× achieved</small></div>`).join("")}</div><p>${n} best: <b>${b}</b> — ${l?`Level ${l} achieved!${l===Tt.length?" 🏆 Top level!":" Next target: "+Tt[l]+"+"}`:`first target is ${Tt[0]}+ marks`}</p>`},
+ lad=(Tt,k,n)=>{const b=bestT(k,src),l=lv(Tt,b);return`<div class="ladder">${Tt.map((v,i)=>`<div class="L${i+1} ${b>=v?"on":""}"><b>${v}+</b>Level ${i+1}<small>${lvCnt(k,src,v)}× <span style="font-weight:400">(${lvRng(k,v)})</span></small></div>`).join("")}</div><p>${n} best: <b>${b}</b> — ${l?`Level ${l} achieved!${l===Tt.length?" 🏆 Top level!":" Next target: "+Tt[l]+"+"}`:`first target is ${Tt[0]}+ marks`}</p>`},
  g={};Ad.forEach(x=>(g[x.n]=g[x.n]||{})[x.p]=tot(x));
  const comb=Object.entries(g).filter(([n,o])=>o[1]!=null&&o[2]!=null).map(([n,o])=>`${esc(n)}: <b>${o[1]+o[2]} / 360</b> (P1 ${o[1]} + P2 ${o[2]})`),
  wkc=[...Array(8)].map((_,i)=>{const w=addD(wkS(t),(i-7)*7);return{l:sd(w),v:T.filter(x=>x.d>=w&&x.d<=addD(w,6)).length,c:"#2f9bff"}}),
@@ -514,7 +514,7 @@ function reportDash(){const t=ld(),A=acts(),mk=d=>{const R=A.filter(a=>a.d===d),
  <div style="margin-top:10px"><button class="big" data-act="rtoday2">📋 Open today's full report<small>Session tables, subject split, print / PDF</small></button><button class="big" data-act="pg" data-p="report">📋 Open Daily Report page<small>Pick any date</small></button></div>`}
 function dashBody(){return dashTab==="mains"||dashTab==="adv"?examDash(dashTab):dashTab==="mock"||dashTab==="pw"?testDash(dashTab):dashTab==="plan"?planDash():dashTab==="report"?reportDash():dashTab==="prac"?pracDash():null}
 function home(){const B=dashBody();if(B===null)return homeAll();
- app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.26</p>${dtabBar()}${B}
+ app.innerHTML=`<div class="top"><h1>Hello Jainav 👋</h1>${ONLINE?(ro?'<button class="btn" data-act="unlock">🔒 Edit</button>':'<button class="btn alt" data-act="lock">🔓 Lock</button>'):""}</div><p class="sub">Your JEE PYQ tracker · V1.27</p>${dtabBar()}${B}
  <div class="tools"><button class="btn" data-act="xls">⬇ Download Excel</button><button class="btn alt" data-act="exj">⬇ Export JSON backup</button><button class="btn alt ed" data-act="imj">⬆ Import JSON backup</button></div>`}
 /* ===== v1.21: wrong/unattempted checklist, subject improvement + targets, test analysis & reattempt ===== */
 const RQ=()=>data._rq||(data._rq={});
@@ -623,7 +623,9 @@ const _rc={};
 function rqChSel(sub,v){const key=sub+"|"+(data._cc||[]).length;if(!_rc[key])_rc[key]=chList("practice",sub).map(o=>`<option value="${o.g}|${esc(o.c)}">Class ${o.g} · ${esc(o.c)}</option>`).join("");
  let h=_rc[key];if(v){const m=`value="${esc(v)}"`;h=h.includes(m)?h.replace(m,m+" selected"):`<option value="${esc(v)}" selected>${esc(chLbl({ch:v}))}</option>`+h}
  return`<option value="">— chapter (Class 11 / 12) —</option>`+h}
-const lvCnt=(k,src,v)=>tl().filter(z=>z.k===k&&srcOf(z)===src&&tot(z)>=v).length;
+const lvNext=(k,v)=>{const L=k==="adv"?AT:MT,i=L.indexOf(v);return i>=0&&i<L.length-1?L[i+1]:Infinity};
+const lvCnt=(k,src,v)=>{const n=lvNext(k,v);return tl().filter(z=>z.k===k&&srcOf(z)===src&&tot(z)>=v&&tot(z)<n).length};
+const lvRng=(k,v)=>{const n=lvNext(k,v);return n===Infinity?v+"+":v+"–"+(n-1)};
 const tlink=x=>`<a href="#" class="tl" data-act="tan" data-id="${esc(tid(x))}" title="Open test analysis">${esc(x.n)}</a>`;
 function revChOpts(x,sub){if(sub==="Mock Test"||sub==="PW Test"){const T=tlS(sub==="PW Test"?"pw":"mock").reverse();return`<option value="">— test (optional) —</option>`+T.map(z=>`<option value="0|${esc(sd(z.d)+" · "+z.n)}">${esc(sd(z.d)+" · "+z.n)}</option>`).join("")}return chOpts(x,sub)}
 function testDash(src){const PW=src==="pw",nm=PW?"PW Tests":"Mock Tests";
